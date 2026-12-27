@@ -3,514 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>019204 概念手册 — 从一张"银行欠条拼盘"看懂债基</title>
+<title>手册库 — 静态页面集散地</title>
 <style>
   :root{
-    --ink:#262420; --ink2:#57524a; --paper:#f6f5f0; --card:#ffffff; --line:#e4e0d4;
-    --green:#157a5e; --greenbg:#eaf4f0; --red:#b3402a; --redbg:#f9ece8;
-    --blue:#33608c; --bluebg:#ecf1f7; --orange:#b06a1e; --orangebg:#f8f0e2;
-    --purple:#6b4e8c; --purplebg:#f1ecf7;
+    --ink:#262420; --ink2:#57524a; --paper:#f6f5f0; --card:#fff; --line:#e4e0d4;
+    --green:#157a5e; --greenbg:#eaf4f0; --orange:#b06a1e;
   }
   *{box-sizing:border-box}
   body{margin:0; font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    background:var(--paper); color:var(--ink); line-height:1.75; font-size:16px;}
-  .wrap{max-width:880px; margin:0 auto; padding:0 18px 80px;}
-  header{background:linear-gradient(135deg,#0f5a45 0%,#157a5e 60%,#2a8f6e 100%); color:#fff; padding:44px 18px 34px;}
-  header .wrap{padding-bottom:0;}
-  h1{margin:0 0 8px; font-size:29px; letter-spacing:.5px;}
-  .subtitle{opacity:.92; font-size:15.5px; margin-bottom:14px;}
-  .meta{font-size:12.5px; opacity:.75;}
-  nav.toc{position:sticky; top:0; z-index:50; background:#fffdf8; border-bottom:2px solid var(--line);
-    padding:10px 18px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,.05);}
-  nav.toc a{display:inline-block; margin:3px 7px; padding:4px 13px; border-radius:16px;
-    text-decoration:none; font-size:13.5px; font-weight:600; color:var(--ink2); border:1px solid var(--line); background:#fff;}
-  nav.toc a:hover{border-color:var(--green); color:var(--green);}
-  h2{font-size:22px; margin:52px 0 6px; padding-top:8px; letter-spacing:.5px;}
-  h2 .tag{display:inline-block; vertical-align:middle; font-size:12px; font-weight:700; color:#fff;
-    border-radius:6px; padding:2px 9px; margin-right:10px;}
-  h3{font-size:17.5px; margin:34px 0 4px;}
-  p{margin:10px 0;}
-  .lead{color:var(--ink2); font-size:15px;}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:16px 0;
-    box-shadow:0 1px 3px rgba(60,50,20,.04);}
-  .card h4{margin:0 0 10px; font-size:16px;}
-  .three .lbl{display:inline-block; font-size:12px; font-weight:700; border-radius:5px; padding:1px 8px; margin-right:8px;}
-  .lbl.analogy{background:var(--orangebg); color:var(--orange);}
-  .lbl.define{background:var(--bluebg); color:var(--blue);}
-  .lbl.apply{background:var(--greenbg); color:var(--green);}
-  .three p{margin:6px 0 14px;}
-  .three p:last-child{margin-bottom:2px;}
-  table{border-collapse:collapse; width:100%; margin:12px 0; font-size:14px; background:#fff;}
-  th,td{border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top;}
-  th{background:#f0ede4; font-size:13.5px;}
-  .num{font-variant-numeric:tabular-nums; text-align:right;}
-  .chip{display:inline-block; font-size:12px; border-radius:12px; padding:2px 10px; margin:2px 4px 2px 0; font-weight:600;}
-  .chip.cA{background:var(--bluebg); color:var(--blue)} .chip.cB{background:#eef2dd; color:#5c6b1c}
-  .chip.cC{background:var(--purplebg); color:var(--purple)} .chip.cD{background:var(--orangebg); color:var(--orange)}
-  .chip.cE{background:var(--redbg); color:var(--red)}
-  .warn{background:var(--redbg); border:1px solid #e3c4ba; border-radius:14px; padding:16px 20px; margin:18px 0;}
-  .warn h4{margin:0 0 8px; color:var(--red);}
-  .warn li{margin:6px 0;}
-  .note{font-size:13px; color:var(--ink2); background:#f2f0e8; border-radius:8px; padding:10px 14px; margin:12px 0;}
-  .big{font-size:26px; font-weight:800; letter-spacing:1px;}
-  .up{color:var(--green)} .down{color:var(--red)}
-  /* 物种图鉴 */
-  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
-  @media(max-width:680px){.grid2{grid-template-columns:1fr}}
-  .species{border-top:4px solid var(--green); position:relative;}
-  .species .rank{position:absolute; top:-16px; left:14px; background:var(--green); color:#fff; font-size:12px; font-weight:700; padding:2px 10px; border-radius:12px;}
-  .species h4{margin-top:8px;}
-  .axisline{font-size:13px; color:var(--ink2); margin:6px 0; padding:6px 0; border-top:1px dashed var(--line);}
-  .axisline b{color:var(--ink);}
-  /* 机制图 */
-  .flow{display:flex; flex-direction:column; gap:0; align-items:center; margin:10px 0;}
-  .fbox{background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:8px 16px; font-size:14px; text-align:center; max-width:520px;}
-  .fbox.hot{border-color:#d9a08a; background:#fdf3ef;}
-  .fbox.cool{border-color:#9dc3b6; background:#eef7f3;}
-  .farrow{font-size:20px; color:#a09a8c; line-height:1.3;}
-  .frow{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
-  .frow .fbox{flex:1; min-width:150px;}
-  /* 计算器 */
-  .meter{position:relative; height:30px; background:#eceada; border-radius:6px; margin:8px 0 2px; overflow:hidden;}
-  .meter .mid{position:absolute; left:50%; top:0; bottom:0; width:1.5px; background:#b5af9f;}
-  .meter .bar{position:absolute; top:4px; bottom:4px; border-radius:4px;}
-  .mrow{display:grid; grid-template-columns:130px 1fr 90px; align-items:center; gap:10px; margin:6px 0;}
-  .mrow .val{text-align:right; font-weight:700; font-variant-numeric:tabular-nums;}
-  input[type=range]{width:100%; accent-color:var(--green);}
-  /* 回放 */
-  .epcard{display:none; border-left:5px solid var(--red);}
-  .epcard.active{display:block; animation:fade .3s;}
-  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1}}
-  .epcard .phen{font-size:15px; margin:8px 0;}
-  .chartbox{background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 8px 4px; margin:14px 0;}
-  svg text{font-family:inherit;}
-  .badge{cursor:pointer;}
-  .badge:hover circle{stroke-width:3;}
-  /* 思考题 */
-  .qa{background:#fff; border:1px solid var(--line); border-radius:12px; margin:12px 0; overflow:hidden;}
-  .qa .q{padding:14px 18px; font-weight:600; cursor:pointer; display:flex; gap:10px;}
-  .qa .q:hover{background:#faf9f3;}
-  .qa .q .no{color:var(--orange); font-weight:800; flex-shrink:0;}
-  .qa .a{display:none; padding:0 18px 14px 42px; color:var(--ink2); font-size:14.5px;}
-  .qa.open .a{display:block;}
-  .qa .hint{font-size:12px; color:#a09a8c; margin-left:auto; flex-shrink:0;}
-  .qa.open .hint{display:none;}
-  .src{font-size:12.5px; color:var(--ink2); border-top:1px solid var(--line); margin-top:44px; padding-top:16px;}
-  code{background:#f0ede4; border-radius:5px; padding:1px 6px; font-size:13.5px;}
+    background:var(--paper); color:var(--ink); line-height:1.7; font-size:16px;}
+  header{background:linear-gradient(135deg,#0f5a45 0%,#157a5e 60%,#2a8f6e 100%); color:#fff; padding:36px 18px 28px; text-align:center;}
+  h1{margin:0; font-size:26px; letter-spacing:1px;}
+  header p{margin:6px 0 0; opacity:.85; font-size:14px;}
+  .bar{position:sticky; top:0; z-index:10; background:#fffdf8; border-bottom:1px solid var(--line); padding:12px 18px;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .bar .inner{max-width:720px; margin:0 auto; display:flex; gap:10px; align-items:center;}
+  #q{flex:1; padding:10px 16px; font-size:16px; border:1.5px solid var(--line); border-radius:10px; outline:none; background:#fff;}
+  #q:focus{border-color:var(--green);}
+  .count{font-size:13px; color:var(--ink2); white-space:nowrap;}
+  main{max-width:720px; margin:0 auto; padding:18px;}
+  .item{display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+    margin:12px 0; text-decoration:none; color:var(--ink); transition:transform .12s, box-shadow .12s;}
+  .item:hover{transform:translateY(-2px); box-shadow:0 4px 14px rgba(60,50,20,.1); border-color:var(--green);}
+  .item .row{display:flex; align-items:baseline; gap:10px;}
+  .item .name{font-weight:700; font-size:17px; flex:1;}
+  .item .date{font-size:13px; color:#fff; background:var(--green); border-radius:12px; padding:1px 10px; white-space:nowrap;
+    font-variant-numeric:tabular-nums;}
+  .item .desc{font-size:13.5px; color:var(--ink2); margin-top:5px;}
+  .empty{color:var(--ink2); text-align:center; padding:50px 0;}
+  .empty b{color:var(--orange);}
+  footer{max-width:720px; margin:30px auto 60px; padding:0 18px; font-size:12.5px; color:var(--ink2); text-align:center;}
+  footer code{background:#eee9db; border-radius:5px; padding:1px 6px;}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap">
-    <h1>019204 概念手册</h1>
-    <div class="subtitle">从一张"银行欠条拼盘"看懂债基的所有零件 —— 鹏华丰康债券C · 中短债 · 你的"停泊位"</div>
-    <div class="meta">数据截至 2026-12-25 · 累计净值口径 · 持仓披露至 2026Q3 · 2026-12-27 编写 · 仅供学习，不构成投资建议</div>
-  </div>
+  <h1>手册库</h1>
+  <p>静态页面集散地 · 点开即读，手机电脑通用</p>
 </header>
 
-<nav class="toc">
-  <a href="#map">概念地图</a>
-  <a href="#partA">A 借条与收益率</a>
-  <a href="#partB">B 债券族谱</a>
-  <a href="#partC">C 基金解剖</a>
-  <a href="#partD">D 市场天气</a>
-  <a href="#partE">E 一年回放</a>
-  <a href="#partF">F 思考题·速查</a>
-</nav>
+<div class="bar"><div class="inner">
+  <input id="q" type="search" placeholder="模糊搜索：名称 / 描述 / 文件名…" autocomplete="off">
+  <span class="count" id="count"></span>
+</div></div>
 
-<div class="wrap">
+<main id="list"><div class="empty">加载中…</div></main>
 
-<!-- ============ 概念地图 ============ -->
-<h2 id="map">概念地图：先看整体，再拆零件</h2>
-<p class="lead">019204 的净值是三台机器同时开动的结果。这本手册 A~D 部分逐个拆这三台机器，E 部分用它一年里的真实行情把所有概念串起来。每张卡片都是同一个套路：<b>先讲比喻，再给定义，最后落回 019204 身上</b>。</p>
-
-<div class="card">
-  <div class="frow">
-    <div class="fbox"><b>① 利率通道</b><br><span style="font-size:13px;color:var(--ink2)">短端利率（1Y，它的主场）<br>长端利率（10Y，天气表）</span><span class="chip cA">A2 · D1</span></div>
-    <div class="fbox"><b>② 利差通道</b><br><span style="font-size:13px;color:var(--ink2)">信用利差（它的命门）<br>二永债的条款风险</span><span class="chip cD">D3 · B2</span></div>
-    <div class="fbox"><b>③ 资金通道</b><br><span style="font-size:13px;color:var(--ink2)">DR001 银行间水温<br>政策与新规的资金搬家</span><span class="chip cD">D2 · D4</span></div>
-  </div>
-  <div class="flow">
-    <div class="farrow">↓ 三条通道都改变同一件事：篮子里几百张借条的"市场价"</div>
-    <div class="fbox cool" style="max-width:560px"><b>019204 净值 ≈ 票息（发动机，天天转）＋ 三通道带来的涨跌（天气）</b><br><span style="font-size:13px;color:var(--ink2)">基金层面再叠三个开关：杠杆（借钱）、份额费率（按天扣）、季报披露（手电筒）→ C1~C5</span></div>
-  </div>
-</div>
-
-<!-- ============ PART A ============ -->
-<h2 id="partA"><span class="tag" style="background:var(--blue)">A</span>借条与收益率：债的地基</h2>
-
-<div class="card three">
-  <h4>A1 · 债券，本质是一张借条</h4>
-  <p><span class="lbl analogy">比喻</span>你借给朋友 100 元，约好每年付你 2 元利息，三年后还 100 元本金。这张"欠条"就是债券。国家借的叫国债，银行借的叫金融债，企业借的叫公司债。</p>
-  <p><span class="lbl define">定义</span>债券三要素：<b>面值</b>（通常 100 元）、<b>票息率</b>（每年付多少利息）、<b>期限</b>（多久还本）。持有到期，你拿到的是确定的现金流；但债券在到期前可以像股票一样在市场里转手买卖，所以中途价格会波动。</p>
-  <p><span class="lbl apply">在 019204</span>它不是一张借条，是替你买的一篮子几百张借条（大部分是银行打的），净值 = 篮子总市值 ÷ 份额。你在基金里拿到的"利息"不是某一张欠条的利息，是整个篮子的加权平均。</p>
-</div>
-
-<div class="card three">
-  <h4>A2 · 收益率与价格的跷跷板（全文最重要的一张图）</h4>
-  <p><span class="lbl analogy">比喻</span>债券是"会波动的借条"。假如市场利率降到 1%，而你手里有张票息 2% 的旧欠条，人人抢着要，它就涨价；反过来市场利率涨到 3%，你的 2% 欠条就没人稀罕，跌价。<b>价格和收益率永远反向</b>。</p>
-  <p><span class="lbl define">定义</span><b>收益率</b>（YTM）= 按当前市场价格买入并持有到期的年化回报率。<b>bp</b>（基点）= 0.01%，10bp = 0.1%。所以"10Y 从 1.49 涨到 1.55"这句话翻译过来是：<b>10 年期国债跌价了</b>。看债市永远看收益率，它就是债券界的"上证指数"。</p>
-  <p><span class="lbl apply">在 019204</span>它每天净值的起落，原始动力就是篮子里几百张借条的市场价——而借条价格由两件事决定：整条利率曲线（D1）和信用利差（D3）。看懂这两个，就看懂了它的全部天气。</p>
-</div>
-
-<div class="card three">
-  <h4>A3 · 两台发动机：票息 + 资本利得</h4>
-  <p><span class="lbl analogy">比喻</span>像一套出租房：<b>房租</b>天天有、稳定（票息）；<b>房价</b>随行情涨跌（资本利得）。持有体验 = 房租 + 房价波动。</p>
-  <p><span class="lbl define">定义</span>债券基金收益 = 票息收入（篮子利息的日积分）＋ 资本利得（借条价格变动）＋ 杠杆增强/损耗（C2）。中短债基金的设计目标：<b>票息为主，资本利得为辅</b>。</p>
-  <p><span class="lbl apply">在 019204</span>常态月 <b class="up">+0.24%</b>（中位数）≈ 票息这台发动机独自运转；12 月两周 <b class="up">+0.94%</b>（≈4 个月的常态收益）= 资本利得发动机被政策点着了。反过来，它所有"快跌"（6月、11月、12/18）也都是资本利得这台机器在倒转——票息那台从不停。</p>
-  <div class="note">这就是为什么中短债基金"跌得慢、回来也快"：跌的只是价格，票息每天都在把净值往上顶。前提是别碰上 C2 杠杆断裂或 D5 赎回螺旋。</div>
-</div>
-
-<div class="card">
-  <h4>A4 · 久期：行情的放大器（拖动滑块试试）</h4>
-  <div class="three">
-    <p><span class="lbl analogy">比喻</span>久期 = 变速箱档位。利率每变动 1bp，净值反向变动约"久期 × 0.01%"。<b>019204 挂 2 档，006961 挂 10 档</b>——同一场利率雨，006961 淋成落汤鸡，019204 只是鞋湿。</p>
-    <p><span class="lbl define">定义</span>修正久期 D ≈ 利率变动 1% 时债券价格反向变动的百分比。近似公式：<code>Δ价格 ≈ −久期 × Δ收益率</code>。019204 实测敏感度 <b>−0.023%/bp</b>（≈2.4 年久期），006961 实测 <b>−0.106%/bp</b>（≈10.6 年）。</p>
-  </div>
-  <div style="margin-top:6px">
-    <label style="font-size:14px">收益率变动：<b id="bpLabel" class="big" style="font-size:18px">+10</b> bp</label>
-    <input type="range" id="bpSlider" min="-30" max="30" step="1" value="10" oninput="calc()">
-  </div>
-  <div class="mrow"><span style="font-size:14px">019204（久期≈2.4）</span><div class="meter"><div class="mid"></div><div class="bar" id="bar19"></div></div><span class="val" id="val19"></span></div>
-  <div class="mrow"><span style="font-size:14px">006961（久期≈10.6）</span><div class="meter"><div class="mid"></div><div class="bar" id="bar61"></div></div><span class="val" id="val61"></span></div>
-  <p style="font-size:13.5px;color:var(--ink2);margin:6px 0 2px">绿=涨（收益率下行），红=跌（收益率上行）。这就是 12 月主升浪里 019204 涨 0.94% 而 006961 同期涨更多的原因，也是 10/30 恐慌日 006961 −0.47%、019204 只 −0.09% 的原因。<span class="chip cA">久期</span></p>
-</div>
-
-<!-- ============ PART B ============ -->
-<h2 id="partB"><span class="tag" style="background:#5c6b1c">B</span>债券族谱：三轴分类法</h2>
-
-<div class="card three">
-  <h4>B1 · 任何债券都能放进三个坐标里</h4>
-  <p><span class="lbl analogy">比喻</span>像描述一个人"哪里人 × 什么职业 × 多大年纪"，任何一张欠条都能用三问定位：<b>① 谁借的钱？② 附带什么特殊条款？③ 借多久？</b></p>
-  <p><span class="lbl define">定义</span>
-    <b>轴一·信用</b>：<b>利率债</b>（国债、地方政府债、政策性银行债——国家信用，几乎没有违约风险）vs <b>信用债</b>（银行、企业发的——有违约可能，必须多付利息作为补偿）。
-    <b>轴二·条款</b>：普通债 / <b>二级资本债</b>（银行出事先减记）/ <b>永续债</b>（利息可延期、无固定到期）/ 可转债（可换股票）/ ABS。
-    <b>轴三·期限</b>：短（0–3 年）/ 中（3–7）/ 长（7–10）/ 超长（20–30）。</p>
-  <p><span class="lbl apply">在 019204</span>它的基准（中债 1-3 年指数）锁死了轴三：永远住在"短端"。它的风味变化全在轴一轴二上——这就是下面"换菜"的故事。</p>
-</div>
-
-<h3>B2 · 物种图鉴：它篮子里出现过每一种"欠条"</h3>
-<p class="lead">按 019204 三个季度真实持仓排列。每张卡：大白话 → 三轴坐标 → 在篮子里的角色。</p>
-<div class="grid2">
-  <div class="card species"><span class="rank">存单 · 现在的主力</span>
-    <h4>同业存单（NCD，"CD"）</h4>
-    <p style="font-size:14.5px">银行在银行间市场打的<b>标准化短期欠条</b>，期限 ≤1 年，利率随行就市，可以在市场里转手。因为量大、标准、安全，被称为"货币市场硬通货"。</p>
-    <div class="axisline">三轴坐标：<b>信用债·金融</b> × <b>无特殊条款</b> × <b>超短端</b></div>
-    <div class="axisline">在 019204：Q3 前五里有三张——26农行CD197（8.4%）+ 26交行CD083（4.2%）+ 26江苏银行CD124（4.2%），<b>合计 16.8%</b>。12 月同业存款新规的资金搬家，第一站就是存单——它手里攥着的正是被抢购的东西。<span class="chip cD">D4</span></div>
-  </div>
-  <div class="card species" style="border-top-color:var(--blue)"><span class="rank" style="background:var(--blue)">利率债 · 锚</span>
-    <h4>国债 / 政策性银行债（国开债）</h4>
-    <p style="font-size:14.5px">国家或国家背景机构（国开行）打的欠条，违约风险视为零，是全市场所有债券定价的<b>尺子</b>。</p>
-    <div class="axisline">三轴坐标：<b>利率债</b> × <b>普通</b> × <b>各期限</b></div>
-    <div class="axisline">在 019204：主要藏在看不见的 65% 里做压舱（短端国债/政金债）；它的基准"中债 1-3 年"约九成由这类和存单构成。同门师兄弟 006961 则满仓 10 年国开。<span class="chip cA">B3</span></div>
-  </div>
-  <div class="card species" style="border-top-color:var(--purple)"><span class="rank" style="background:var(--purple)">金融债 · 票息担当</span>
-    <h4>普通金融债（24中信银行债01、25建信金租债03）</h4>
-    <p style="font-size:14.5px">银行或"银行亲戚"（如建行旗下的建信金租）发的普通欠条，到期还本付息，<b>没有减记条款</b>，比存单期限长一点、利息高一点。</p>
-    <div class="axisline">三轴坐标：<b>信用债·金融</b> × <b>无特殊条款</b> × <b>1–3 年</b></div>
-    <div class="axisline">在 019204：Q3 前五的第二名（中信银行债01，5.2%）和第五名（建信金租债，3.4%）——比存单多赚一点票息，代价是比存单多担一点信用利差波动。<span class="chip cD">D3</span></div>
-  </div>
-  <div class="card species" style="border-top-color:var(--orange)"><span class="rank" style="background:var(--orange)">二永 · 曾吃的辣菜</span>
-    <h4>二级资本债 / 永续债（"二永"）</h4>
-    <p style="font-size:14.5px">银行的<b>保命垫</b>：银行经营出问题时，先拿这类债抵账（减记条款），持有人可能血本无归——所以必须多付一截利息。等于"你替银行扛最后一道风险，银行多给你发工资"。</p>
-    <div class="axisline">三轴坐标：<b>信用债·金融</b> × <b>有减记/延息条款</b> × <b>多为 5 年+</b></div>
-    <div class="axisline">在 019204：Q1 前五里四只二永（兴业/农行永续、南京银行永续、中行二级，合计约 19%），Q3 全部撤出前五。6 月那轮下跌里二永的 1 年期收益率单周 +8bp，正打在它当时的持仓上。<span class="chip cD">D3</span></div>
-  </div>
-  <div class="card species" style="border-top-color:#8c6d4e"><span class="rank" style="background:#8c6d4e">城投 · 已撤</span>
-    <h4>城投/产业债（23国际P1）</h4>
-    <p style="font-size:14.5px">地方融资平台或企业发的债。利息最高，但风险也最"个性化"——每个地区、每家平台的偿债能力都不同，靠化债政策托底。</p>
-    <div class="axisline">三轴坐标：<b>信用债·非金融</b> × <b>普通</b> × <b>中短</b></div>
-    <div class="axisline">在 019204：Q1、Q2 一直在前五（4.2–4.7%），Q3 消失。今年 11 月两轮信用调整中，市场对弱资质城投的风险补偿正在重估——撤菜时点踩得准。</div>
-  </div>
-  <div class="card species" style="border-top-color:#6b7a8c"><span class="rank" style="background:#6b7a8c">对照 · 别人家的</span>
-    <h4>可转债（019204 没有，001235 有）</h4>
-    <p style="font-size:14.5px">能换成股票的债券，价格一半跟着债、一半跟着股。这是隔壁 001235 "半个股性"的来源（沪深300 相关性 0.61）。</p>
-    <div class="axisline">三轴坐标：<b>信用债·非金融</b> × <b>转股条款</b> × <b>各期限</b></div>
-    <div class="axisline">在 019204：<b>零</b>——中短债基金不碰股票、不碰转债，这正是它和 001235 性格迥异的根源。</div>
-  </div>
-</div>
-
-<div class="card three">
-  <h4>B3 · "准利率债"：一句容易听歪的行话</h4>
-  <p><span class="lbl analogy">比喻</span>大银行（工行、农行）的二永债违约概率极低，市场上俗称它"准利率债"——听起来像国债的近亲。</p>
-  <p><span class="lbl define">定义</span>但分类上它仍是<b>信用债</b>：减记条款不因发行人是大行而消失。历史上每次债市恐慌（2022 年底理财赎回潮、今年 11 月、12/18），跌得最狠的恰恰都是二永——<b>"准"字的意思是平时像，出事时不像</b>。</p>
-  <p><span class="lbl apply">在 019204</span>12/18 那天二永收益率 +3~5bp，是全场抛压中心——它虽然 Q3 撤了前五，但净值仍跌出全年最大单日 −0.19%，说明看不见的仓位里还有这类品种（C3 手电筒问题）。</p>
-</div>
-
-<!-- ============ PART C ============ -->
-<h2 id="partC"><span class="tag" style="background:var(--purple)">C</span>基金解剖：净值背后的人工痕迹</h2>
-
-<div class="card three">
-  <h4>C1 · 两套净值：单位净值 DWJZ vs 累计净值 LJJZ</h4>
-  <p><span class="lbl analogy">比喻</span>DWJZ 是<b>每次分红后清零重记的记分牌</b>，LJJZ 是<b>把分过的红包都加回来的总成绩单</b>。用错记分牌，会把"发钱"看成"暴跌"。</p>
-  <p><span class="lbl define">定义</span>场外基金分红时，单位净值机械下调（分出去多少，净值扣多少），累计净值不动。所以<b>算债基收益必须用 LJJZ</b>（历史净值接口两列都给，直接取 LJJZ 算涨跌即可）。</p>
-  <p><span class="lbl apply">在 019204</span>真实翻车现场——2026-06-03 它分红除净：</p>
-  <table>
-    <tr><th>日期</th><th>单位净值 DWJZ</th><th>假象</th><th>累计净值 LJJZ</th><th>真相</th></tr>
-    <tr><td>06-02</td><td class="num">1.0416</td><td class="num">+0.01%</td><td class="num">1.0738</td><td class="num">+0.01%</td></tr>
-    <tr><td>06-03（分红日）</td><td class="num">1.0332</td><td class="num down"><b>−0.81%</b> 惊天暴跌？</td><td class="num">1.0738</td><td class="num up"><b>0.00%</b> 其实是发钱</td></tr>
-    <tr><td>06-04</td><td class="num">1.0336</td><td class="num">+0.04%</td><td class="num">1.0742</td><td class="num">+0.04%</td></tr>
-  </table>
-  <p><span class="lbl apply">在别处</span>同门 006961 在 6/15 分红 3.6%，DWJZ 显示单日 −3.61%——如果按单位净值算收益，你会以为它崩了，实际当天 +0.01%。<b>这条规则救过我们所有历史分析</b>。</p>
-</div>
-
-<div class="card three">
-  <h4>C2 · 杠杆率：借钱开桌的开关</h4>
-  <p><span class="lbl analogy">比喻</span>自己有 100 万，再借 20 万买 120 万的债 = 120% 杠杆。借的钱要付利息（成本约等于 DR 资金利率），只要买的债收益比借款利率高，差价就是白赚——<b>行情好时放大赚，恐慌时放大亏</b>。</p>
-  <p><span class="lbl define">定义</span>杠杆率 = 债券市值 ÷ 净资产。&gt;100% 即借钱持仓（正回购融资），&lt;100% 即留有现金垫。季报披露。</p>
-  <p><span class="lbl apply">在 019204</span>三步走：Q1 106% → Q2 112.5%（顶点）→ <b>Q3 90.6%</b>。经理不但不借了，还留出 9% 的现金垫——和撤出二永（B2）是同一场防御的两只手。对照组 006961 常年 123%：它的高弹性一半来自久期（A4），一半来自杠杆。</p>
-</div>
-
-<div class="card three">
-  <h4>C3 · 前五大持仓与"手电筒"</h4>
-  <p><span class="lbl analogy">比喻</span>季报是<b>一把手电筒</b>：只照亮房间的一个角落（前五大 ≈ 25%），而且照片是一个季度前拍的。</p>
-  <p><span class="lbl define">定义</span>公募债基每季度只披露前五大重仓券和几个总量指标；其余几十上百只券（019204 可见前五仅占净值 25.4%）不披露。持股明度永远低于你的想象。</p>
-  <p><span class="lbl apply">在 019204</span>12/18 实测翻车：按可见前五（存单为主）预测它应跌 −0.06%，实际 <b>−0.19%</b>——多挨的伤说明光照不到的 65% 里还有金融债/二永敞口。<b>手电筒光圈 ≠ 房间全貌</b>，这是读一切季报的纪律。</p>
-</div>
-
-<div class="card three">
-  <h4>C4 · 业绩基准：基金的及格线</h4>
-  <p><span class="lbl analogy">比喻</span>考试前先定及格线。019204 的及格线 = <b>中债 1-3 年指数 × 95%</b>（剩余 5% 按活期存款算）。</p>
-  <p><span class="lbl define">定义</span>业绩基准写在基金合同里，是判断"经理有没有干活"的标尺：长期跑赢 = 经理有真本事（阿尔法）；长期跟着基准走 = 买指数替代它也行。</p>
-  <p><span class="lbl apply">在 019204</span>及格线本身就是"短端债市平均分"——它天生就该是个不折腾的选手，一年 +3.21% 里大部分其实是"考了个平均分略偏上"，真正体现经理手感的是换菜（B2）和择时防御（C2）那几下。</p>
-</div>
-
-<div class="card three">
-  <h4>C5 · A/C 份额：一次付费 vs 按天付费</h4>
-  <p><span class="lbl analogy">比喻</span>同一辆车两种租法：A 类 = <b>上车先交一笔钱</b>（申购费，一折约 0.06–0.08%），之后便宜；C 类 = <b>不交上车钱，但每天从油箱里抽一滴</b>（销售服务费，逐日计提在净值里）。</p>
-  <p><span class="lbl define">定义</span>A/C 是同一基金、同一组合，只是收费柜台不同。持有越久，A 的"一次付费"越划算；短持则 C 免申购费占优。费差 ≈ 0.1 个百分点/年（我们用 006961/006962 七年实盘回测算过：XIRR 5.52% vs 5.42%）。</p>
-  <p><span class="lbl apply">在 019204</span><b>它本身就是 C 份额</b>，销售服务费仅 0.01%/年（F10 核实，极低），持有 ≥7 天赎回费为 0——进出零摩擦，这是它能当"停泊位"的收费结构基础。</p>
-</div>
-
-<!-- ============ PART D ============ -->
-<h2 id="partD"><span class="tag" style="background:var(--orange)">D</span>市场天气系统：三台机器怎么开动</h2>
-
-<div class="card three">
-  <h4>D1 · 收益率曲线：短端 vs 长端</h4>
-  <p><span class="lbl analogy">比喻</span>把 1 个月、1 年、10 年、30 年期国债利率画成一条线 = <b>收益率曲线</b>。019204 住在曲线左端的 1–3 年（<b>短端，主场</b>），006961 住在右端的 10 年（<b>长端</b>）。同一场雨，两端可以不同温。</p>
-  <p><span class="lbl define">定义</span>短端利率主要看<b>资金面</b>（央行放多少水），长端利率主要看<b>对未来经济和利率的预期</b>。短端降得比长端快叫"牛陡"，长端降得快叫"牛平"。今年一年：1Y 从 1.36 → 1.04（<b>−31bp</b>），10Y 从 1.90 → 1.55——两端都牛，12 月短端更陡（半月 −13bp）。</p>
-  <p><span class="lbl apply">在 019204</span>12 月主升浪里 10Y 只动 −8bp，1Y 动了 −9bp 且信用利差还在走阔——它照样大涨，证明<b>推动它的是短端+存单，不是长端情绪</b>。10Y 对它只是"参考天气"，不是"直接天气"。</p>
-</div>
-
-<div class="card three">
-  <h4>D2 · DR001/DR007：银行间水温计</h4>
-  <p><span class="lbl analogy">比喻</span>银行之间也互相借钱周转。DR001 = 借一天的利率，DR007 = 借七天的。<b>水温低 = 水多 = 松</b>；水温飙升 = 缺水 = 债市要疼。这是资金面最真实、最难粉饰的读数。</p>
-  <p><span class="lbl define">定义</span>银行间存款类机构质押式回购利率（押债券借钱）。2026-11-02 政策利率"换锚"后的第一观测位：<b>DR001 vs 隔夜逆回购政策利率 1.25%</b>——低于 = 央行放水，高于 = 收紧。</p>
-  <p><span class="lbl apply">在 019204</span>两个案例正反对照：6 月 DR001/R001 升到 1.45% 附近（季末+央行收水）→ 它五天 −0.22%，上半年最痛；12 月 DR001 降到 1.26% 五个月新低（央行放短端）→ 它两周 +0.94%，全年最爽。<b>水温就是它的氧气</b>。</p>
-</div>
-
-<div class="card three">
-  <h4>D3 · 信用利差：019204 的命门</h4>
-  <p><span class="lbl analogy">比喻</span>信用债比同期限国债多付的那截利息 = <b>风险保险费</b>。市场害怕时保险费涨价（利差走阔），你手里按旧保费定价的旧债就贬值——哪怕国债利率纹丝不动，你的借条也在跌。</p>
-  <p><span class="lbl define">定义</span>信用利差 = 信用债收益率 − 同期限国债/国开收益率。本手册用 <b>3 年期 AA+ 中票 − 3 年期国开债</b>。量化验证：019204 日收益对 10Y 回归 R² 只有 0.34，<b>加上信用利差跳到 0.45</b>——它需要"两块表"。</p>
-  <p><span class="lbl apply">在 019204</span>利差一年内在 0.29~0.59 之间摆了近一倍。11 月两轮利差跳阔（+17bp）→ 全年唯一负月；12/18 二永 +3~5bp → 全年最惨单日。反过来 12/22-23 利差单日暴收 −3.9bp → 两天 +0.24%。<b>它躲得开长端，躲不开利差</b>。</p>
-</div>
-
-<div class="card">
-  <h4>D4 · 同业存款新规 → 资金搬家（12 月主升浪的发动机）</h4>
-  <div class="flow">
-    <div class="fbox hot"><b>2026-12-01 起</b>：监管自律新规——非银同业活期存款利率从约 1.40% <b>下调至 1.25%</b>（定价基准随政策利率换锚）</div>
-    <div class="farrow">↓</div>
-    <div class="fbox">货币基金/理财等非银机构发现：<b>把钱放银行活期不划算了</b>，预计 1.36~2.72 万亿资金要挪窝（财联社 12/1）</div>
-    <div class="farrow">↓</div>
-    <div class="frow">
-      <div class="fbox cool">搬进<b>回购</b>市场<br><span style="font-size:12.5px;color:var(--ink2)">DR001 被压低<br>（12 月 1.26% 五个月新低）</span></div>
-      <div class="fbox cool">抢购<b>同业存单</b><br><span style="font-size:12.5px;color:var(--ink2)">存单利率 ↓ 价格 ↑<br>019204 前五 16.8% 是存单</span></div>
-      <div class="fbox cool">买<b>短债</b><br><span style="font-size:12.5px;color:var(--ink2)">1Y 半月 −13bp<br>它的主升浪 +0.94%</span></div>
-    </div>
-  </div>
-  <p style="font-size:14px;color:var(--ink2)">一句话：水库把闸门调低，水自然漫进旁边的池子——而 019204 提前把池子里的桶摆好了（Q3 换菜）。叠加上政治局（12/7）与中央经济工作会议（12/9-10）"综合运用降准降息"的预期，就是它 13 个交易日吃掉 4 个月收益的完整剧本。</p>
-</div>
-
-<div class="card">
-  <h4>D5 · 赎回负反馈螺旋：最危险的天气</h4>
-  <div class="flow">
-    <div class="frow">
-      <div class="fbox hot">债价下跌<br><span style="font-size:12.5px">（利差跳阔或资金收紧）</span></div>
-      <div class="fbox hot">债基/理财净值下跌<br><span style="font-size:12.5px">持有人开始慌</span></div>
-      <div class="fbox hot">持有人赎回<br><span style="font-size:12.5px">理财为防万一"预防性赎回"</span></div>
-    </div>
-    <div class="farrow">↓</div>
-    <div class="fbox hot">基金被迫<b>卖债</b>付赎回款 → 债价更跌 → 更多赎回……<b>循环</b></div>
-    <div class="farrow">↑ 螺旋回到起点</div>
-  </div>
-  <p style="font-size:14px;color:var(--ink2)">为什么可怕：这时的下跌与基本面无关，是<b>踩踏</b>——谁都得卖，卖了还跌。2022 年底那轮是历史大案例（隔壁 001235 最大回撤 −3.04% 就是那次留下的）；今年 11 月两轮调整是迷你版（"理财预防性赎回形成负反馈链条"，财联社 11/16）。019204 成立于 2023 年 8 月，<b>还没经历过一次真正的 2022 级螺旋</b>——它的"稳"字只有三年证据，这句话要记住。</p>
-</div>
-
-<!-- ============ PART E ============ -->
-<h2 id="partE"><span class="tag" style="background:var(--red)">E</span>一年行情回放：每个概念都有出场机会</h2>
-<p class="lead">下面是 019204 一年的<b>真实累计净值曲线</b>（2025-12-29 → 2026-12-25，+3.21%，最大回撤 −0.31%）。点曲线上的①–⑤标记，看每段行情是哪台机器在开动。</p>
-
-<div class="chartbox">
-  <svg viewBox="0 0 720 240" width="100%" role="img" aria-label="019204 一年累计净值曲线">
-    <!-- episode shading -->
-    <rect x="339" y="20" width="15" height="170" fill="rgba(179,64,42,.13)"/>
-    <rect x="624" y="20" width="5"  height="170" fill="rgba(179,64,42,.13)"/>
-    <rect x="645" y="20" width="4"  height="170" fill="rgba(179,64,42,.13)"/>
-    <rect x="649" y="20" width="32" height="170" fill="rgba(21,122,94,.15)"/>
-    <rect x="681" y="20" width="11" height="170" fill="rgba(179,64,42,.13)"/>
-    <rect x="694" y="20" width="6"  height="170" fill="rgba(21,122,94,.15)"/>
-    <!-- gridlines + y ticks -->
-    <g stroke="#e4e0d4" stroke-width="1">
-      <line x1="50" y1="190" x2="700" y2="190"/><line x1="50" y1="147" x2="700" y2="147"/>
-      <line x1="50" y1="105" x2="700" y2="105"/><line x1="50" y1="62" x2="700" y2="62"/>
-    </g>
-    <g font-size="10" fill="#a09a8c" text-anchor="end">
-      <text x="46" y="193">1.053</text><text x="46" y="150">1.064</text>
-      <text x="46" y="108">1.076</text><text x="46" y="65">1.088</text><text x="46" y="23">1.099</text>
-    </g>
-    <!-- x month ticks -->
-    <g font-size="10" fill="#a09a8c" text-anchor="middle">
-      <text x="55" y="207">1月</text><text x="161" y="207">3月</text><text x="271" y="207">5月</text>
-      <text x="381" y="207">7月</text><text x="492" y="207">9月</text><text x="602" y="207">11月</text><text x="700" y="207">12/25</text>
-    </g>
-    <!-- the real NAV line -->
-    <polyline fill="none" stroke="#157a5e" stroke-width="2" stroke-linejoin="round" points="50,170 51,169 53,168 62,165 64,167 66,167 68,165 69,164 75,163 77,162 78,161 80,160 82,159 87,159 89,158 91,157 93,157 95,156 100,155 102,155 104,155 105,155 107,155 113,155 114,155 116,155 118,154 120,153 125,151 127,150 129,149 131,149 132,149 152,147 154,148 156,149 158,148 163,146 165,146 167,146 168,146 170,145 176,148 177,147 179,147 181,146 183,146 188,147 190,147 192,145 194,144 195,144 201,145 203,143 204,142 206,141 208,141 213,138 215,138 217,138 219,138 221,135 228,132 230,131 231,132 233,131 239,130 240,129 242,129 244,129 246,127 251,126 253,124 255,123 257,124 258,125 264,126 266,125 267,124 269,124 280,125 282,124 284,124 289,123 291,122 293,121 294,122 296,121 302,121 303,120 305,119 307,119 309,119 314,118 316,117 318,116 320,115 321,114 327,113 329,113 330,113 332,111 334,112 339,114 341,115 343,117 345,120 347,119 352,118 354,116 356,114 357,112 365,111 366,113 368,113 370,111 372,111 377,108 379,110 381,113 383,112 384,113 390,110 392,110 393,108 395,107 397,107 402,107 404,107 406,106 408,106 410,105 415,106 417,105 419,102 420,100 422,98 428,98 429,98 431,98 433,95 435,93 440,92 442,92 444,92 446,92 447,89 453,87 455,88 456,88 458,85 460,85 465,84 467,82 469,83 471,84 473,85 478,83 480,83 482,84 483,85 485,85 491,84 492,83 494,84 496,82 498,82 503,81 505,81 507,81 509,81 510,81 516,81 518,80 519,80 521,80 523,79 528,78 530,77 532,77 534,76 541,75 543,75 545,75 559,74 561,74 566,73 568,72 570,71 572,71 573,70 579,70 581,68 582,68 584,68 586,68 591,67 593,67 595,66 597,66 599,70 604,70 606,68 608,67 609,67 611,66 617,65 618,66 620,67 622,68 624,70 629,73 631,71 633,70 635,68 636,67 642,68 644,69 645,73 647,75 649,77 654,73 656,67 658,64 660,63 662,64 667,57 669,56 671,53 672,49 674,45 680,42 681,39 683,43 685,43 687,51 692,52 694,46 696,42 698,42 700,44"/>
-    <!-- key dots -->
-    <circle cx="681" cy="39" r="3.5" fill="#157a5e"/><text x="668" y="31" font-size="10" fill="#0f5a45" text-anchor="end">12/15 峰 1.0938</text>
-    <circle cx="687" cy="51" r="3.5" fill="#b3402a"/><text x="700" y="58" font-size="10" fill="#b3402a" text-anchor="end">12/18 最惨日</text>
-    <!-- badges -->
-    <g class="badge" onclick="showEp(1)"><circle cx="347" cy="102" r="9" fill="#b06a1e" stroke="#fff" stroke-width="2"/><text x="347" y="106" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">1</text></g>
-    <g class="badge" onclick="showEp(2)"><circle cx="637" cy="118" r="9" fill="#b3402a" stroke="#fff" stroke-width="2"/><text x="637" y="122" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">2</text></g>
-    <g class="badge" onclick="showEp(3)"><circle cx="657" cy="52" r="9" fill="#157a5e" stroke="#fff" stroke-width="2"/><text x="657" y="56" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">3</text></g>
-    <g class="badge" onclick="showEp(4)"><circle cx="682" cy="24" r="9" fill="#b3402a" stroke="#fff" stroke-width="2"/><text x="682" y="28" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">4</text></g>
-    <g class="badge" onclick="showEp(5)"><circle cx="699" cy="24" r="9" fill="#157a5e" stroke="#fff" stroke-width="2"/><text x="699" y="28" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">5</text></g>
-  </svg>
-  <div style="font-size:12px;color:var(--ink2);text-align:center;padding:2px 0 8px">累计净值（LJJZ）真实数据 · 绿色区间=快速上涨 · 红色区间=快速下跌 · 圆点可点击</div>
-</div>
-
-<div id="epcards">
-  <div class="card epcard" id="epc1">
-    <h4>① 6/8–6/12 · 上半年最痛一跌：资金收紧季（5 日 −0.22%）</h4>
-    <p class="phen"><b>现象</b>：净值连续阴跌，6/11 触上半年低点。全年最弱的正收益月（6 月仅 +0.11%）。</p>
-    <p><b>原因</b>：央行季末收水 → R001 资金利率升到 1.45% 附近 → 机构预防性赎回；恰逢进出口数据超预期，债市整体回调，<b>二永债 1 年期收益率单周 +8bp、短端挨得最狠</b>——而它 Q2 菜单里还端着杭州银行二级资本债。</p>
-    <p><b>结局</b>：6/29 跨季资金转松（1Y 单日 −2.75bp），立即反弹 +0.07%。这就是"季末锯齿"——资金通道（D2）的典型天气。<span class="chip cD">DR 资金面</span><span class="chip cD">信用利差</span><span class="chip cB">二永条款</span></p>
-  </div>
-  <div class="card epcard" id="epc2">
-    <h4>② 11/13–16 与 11/25–27 · 两轮信用利差风暴（全年唯一负月 −0.06%）</h4>
-    <p class="phen"><b>现象</b>：一个月里挨两轮打，利差指数从 0.345 冲到 0.512（<b>+17bp</b>）；11/26 单日利差 +5bp。</p>
-    <p><b>原因</b>：信用事件发酵 → <b>理财预防性赎回形成负反馈链条</b>（财联社 11/16）→ 越卖越跌；市场同时重估弱资质城投的风险补偿。<b>全程 10Y 基本没动</b>——打它的不是利率，是利差通道（D3）。</p>
-    <p><b>结局</b>：因为 Q3 已把二永撤出前五换存单，两轮风暴里它的回撤只有 −0.29%（对照 6 月的挨打，换菜减损实打实）。<span class="chip cD">信用利差</span><span class="chip cD">赎回负反馈</span><span class="chip cB">换菜</span></p>
-  </div>
-  <div class="card epcard" id="epc3">
-    <h4>③ 11/27–12/15 · 主升浪：新规资金搬家（13 个交易日 <b class="up">+0.94%</b>）</h4>
-    <p class="phen"><b>现象</b>：两周吃掉约 4 个月常态收益；12/7 单日 +0.17% 全年最佳；1Y 半月 −13bp。</p>
-    <p><b>原因</b>：12/1 同业存款利率自律新规落地（D4 资金搬家图）→ 1.36~2.72 万亿非银资金涌向回购/存单/短债，第一站正是它 Q3 重仓的存单；叠加 12/7 政治局、12/9-10 中央经济工作会议"综合运用降准降息"的宽松预期。</p>
-    <p><b>注</b>：这轮上涨期间信用利差其实还在走阔——<b>资金通道和利差通道可以同时反向开动</b>，谁力气大净值听谁的。<span class="chip cD">同业新规</span><span class="chip cD">短端</span><span class="chip cA">预期</span></p>
-  </div>
-  <div class="card epcard" id="epc4">
-    <h4>④ 12/15–12/21 · 年内最大回撤：预期打满后的踩踏（−0.31%）</h4>
-    <p class="phen"><b>现象</b>：12/18 单日 <b class="down">−0.19%</b> 全年最惨（按可见持仓预测只应 −0.06%）；10Y 触 1.4908 历史新低后掉头。</p>
-    <p><b>原因</b>：降准降息预期打满、买盘枯竭——财联社 12/18 原话"基金净买入长久期利率债反而边际收敛"，机构"恐高症"；央行同时"收长放短"（连续净回笼+MLF 缩量）；<b>二永收益率 +3~5bp 是全场抛压中心</b>，看不见的 65% 里它还有敞口（C3 手电筒）。</p>
-    <p><b>教训</b>：这就是"买预期、卖事实"——第③段涨的理由有多硬，这段跌的触发就有多轻。<span class="chip cA">买预期卖事实</span><span class="chip cD">信用利差</span><span class="chip cC">手电筒</span></p>
-  </div>
-  <div class="card epcard" id="epc5">
-    <h4>⑤ 12/22–12/25 · 利差修复反弹（两天 <b class="up">+0.24%</b>）</h4>
-    <p class="phen"><b>现象</b>：12/22 单日利差暴收 −3.9bp，两天净值弹回大半，但仍低于 12/15 峰值 −0.11%。</p>
-    <p><b>原因</b>：利差品种补涨——二永/国开修复、个别信用事件兑付缓和，抛压缓解。注意这是<b>利差通道</b>自己转暖，与利率无关（当天 10Y 还略上行）。</p>
-    <p><b>注</b>：防御的代价在这里现形——Q3 撤了二永，所以修复反弹它也只吃到一小口。<b>安全和弹性是一对卖不单的冤家</b>。<span class="chip cD">信用利差双向</span><span class="chip cB">菜单取舍</span></p>
-  </div>
-  <p style="text-align:center"><button onclick="showEp(0)" style="border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 18px; cursor:pointer; font-size:14px">展开全部 / 收起</button></p>
-</div>
-
-<!-- ============ PART F ============ -->
-<h2 id="partF"><span class="tag" style="background:var(--red)">F</span>思考题 · 风险提示 · 速查表</h2>
-
-<h3>思考题（点击揭晓答案）</h3>
-<div class="qa" onclick="this.classList.toggle('open')">
-  <div class="q"><span class="no">Q1</span>11 月 10Y 国债收益率几乎没动，019204 却跌成全年唯一负月——是谁在打它？<span class="hint">点击揭晓</span></div>
-  <div class="a">答：信用利差通道（D3）。利率（国债收益率）和利差（信用债的风险保险费）是<b>两台独立的机器</b>：11 月利差 +17bp，等于它篮子里的信用债被集体降价，而国债价格没变。所以看债基不能只看 10Y 一块表——这就是"观测因子分层"：019204 至少要 10Y＋利差两块表，短端行情时还要看 DR/1Y。</div>
-</div>
-<div class="qa" onclick="this.classList.toggle('open')">
-  <div class="q"><span class="no">Q2</span>如果明年降息真正落地，宣布日和落地日分别该盯哪块表？019204 和 006961 谁先涨？<span class="hint">点击揭晓</span></div>
-  <div class="a">答：口诀是<b>"宣布日看长端，落地日看短端"</b>。宣布降息那天，市场改写"未来利率预期"，10Y/30Y 长端先跳——006961 先涨；真正落地那天，短端利率机械下移（DR001、存单、1Y），资金直接灌进 019204 的主场——它后涨、但涨得最实在。今年 12 月主升浪其实是这个剧本的"预演版"：预期抢跑长端，新规灌短端。</div>
-</div>
-<div class="qa" onclick="this.classList.toggle('open')">
-  <div class="q"><span class="no">Q3</span>经理 Q3 撤掉二永换存单，躲过了 11 月的利差风暴——这笔防御的代价是什么？<span class="hint">点击揭晓</span></div>
-  <div class="a">答：看 12/22–23：利差修复那两天它只吃到一小口反弹（+0.24%，而重仓利差品种的基金吃得更多）。<b>防御 = 主动放弃部分弹性</b>：行情转暖时你少赚，转坏时你少亏。没有两全的菜单——基金经理的每一次持仓选择，都是在"安全垫"和"收益率"之间下注。</div>
-</div>
-
-<div class="warn">
-  <h4>⚠️ 风险提示（只描述风险，不构成操作建议）</h4>
-  <ul>
-    <li><b>季报滞后</b>：你现在看到的"存单主导"是 9/30 的快照，Q4 报告要到 1 月下旬才披露——菜单可能又换了。</li>
-    <li><b>手电筒问题</b>：前五仅 25.4%，看不见的 65% 永远比披露的更复杂（12/18 的超预期跌幅就是证据）。</li>
-    <li><b>票息变薄</b>：1Y 已压到 1.04~1.05，它最大的一块持仓（存单）票息是全菜单最薄的——明年想复制 +3.2% 需要"利差压缩+资金持续宽松"配合，仅靠存单吃息做不到。</li>
-    <li><b>利差只修复了一半</b>：当前 0.50 vs 10 月低点 0.29，若再出现 11 月式的赎回负反馈，-0.3% 级别的挨打剧本随时可能重演。</li>
-    <li><b>未经真正大考</b>：它成立于 2023 年 8 月，没经历过 2022 年底那轮真正的理财赎回潮。三年 -0.31% 的回撤记录，是"晴转多云"天气下的记录，不是"台风"天气下的。</li>
-  </ul>
-</div>
-
-<h3>术语速查表</h3>
-<table>
-  <tr><th style="width:120px">术语</th><th>一句话解释</th></tr>
-  <tr><td><b>债券</b></td><td>借条：面值 + 票息 + 到期日，中途可买卖所以价格会波动（A1）</td></tr>
-  <tr><td><b>收益率 YTM</b></td><td>按现价买入持有到期的年化回报，与价格反向（A2）</td></tr>
-  <tr><td><b>bp（基点）</b></td><td>0.01%，债市的"分"（A2）</td></tr>
-  <tr><td><b>票息 / 资本利得</b></td><td>发动机一（利息，天天有）/ 发动机二（价格涨跌，看行情）（A3）</td></tr>
-  <tr><td><b>久期</b></td><td>利率放大器档位：Δ价格 ≈ −久期 × Δ收益率（A4）</td></tr>
-  <tr><td><b>利率债 / 信用债</b></td><td>国家信用 / 企业银行信用（后者要多付风险补偿）（B1）</td></tr>
-  <tr><td><b>同业存单</b></td><td>银行打的标准化短期欠条，≤1 年，货币市场硬通货（B2）</td></tr>
-  <tr><td><b>二永债</b></td><td>银行二级资本债+永续债，带减记/延息条款，利率高一截（B2）</td></tr>
-  <tr><td><b>准利率债</b></td><td>大行二永的俗称——平时像利率债，出事时毕竟是信用债（B3）</td></tr>
-  <tr><td><b>LJJZ / DWJZ</b></td><td>累计净值（算收益用这个）/ 单位净值（分红会假暴跌）（C1）</td></tr>
-  <tr><td><b>杠杆率</b></td><td>债券市值÷净资产，&gt;100% 借钱加仓（C2）</td></tr>
-  <tr><td><b>业绩基准</b></td><td>基金合同定的及格线，019204 = 中债 1-3 年指数 ×95%（C4）</td></tr>
-  <tr><td><b>A/C 份额</b></td><td>一次付费 vs 按天付费；短持 C 划算、长持 A 占优（C5）</td></tr>
-  <tr><td><b>收益率曲线 / 短端长端</b></td><td>各期限利率连成的线；1-3 年=短端（它的主场），10 年=长端（D1）</td></tr>
-  <tr><td><b>DR001 / DR007</b></td><td>银行间借 1 天/7 天的钱的利率，资金面水温计（D2）</td></tr>
-  <tr><td><b>信用利差</b></td><td>信用债比国债多付的"风险保险费"，它的命门（D3）</td></tr>
-  <tr><td><b>同业存款自律新规</b></td><td>12/1 起非银活期存款利率降至 1.25%，万亿资金搬家的起点（D4）</td></tr>
-  <tr><td><b>赎回负反馈</b></td><td>跌→赎回→卖债→更跌的踩踏循环，债市最危险的天气（D5）</td></tr>
-  <tr><td><b>最大回撤</b></td><td>从峰顶跌到谷底的最大幅度；019204 一年 −0.31%</td></tr>
-  <tr><td><b>牛陡 / 牛平</b></td><td>短端降得快 / 长端降得快——债牛的两种姿势（D1）</td></tr>
-</table>
-
-<div class="src">
-  <b>数据与口径</b>：净值与收益全部按累计净值 LJJZ 计算（东财 F10 历史净值接口，2025-12-29 → 2026-12-25，241 个样本）；持仓与杠杆来自东财 F10 债券投资明细/资产配置（披露至 2026Q3）；久期/敏感度为日收益对 Δ10Y 回归实测（019204 −0.023%/bp、006961 −0.106%/bp）；信用利差 = 3 年 AA+ 中票 − 3 年国开（quantlab 因子序列）；消息面经检索核实（财联社 11/16、12/1、12/18，新华财经 12/18，申万/中邮/国信/开源研报）。<br>
-  <b>编写</b>：ZCode · 2026-12-27 · 供 金融小白学习使用，不构成投资建议 · 概念参照《债基四剑客详细分析报告V1(2026.11.10)》与既有讲解体系（分类三轴 / 观测因子分层 / 四水龙头）
-</div>
-
-</div>
+<footer>新增页面：把 html 文件放进仓库根目录 → <code>git push</code>，列表与更新日期自动刷新（名称取自页面标题）</footer>
 
 <script>
-// ---- A4 久期计算器 ----
-function calc(){
-  const bp = +document.getElementById('bpSlider').value;
-  document.getElementById('bpLabel').textContent = (bp>0?'+':'') + bp;
-  document.getElementById('bpLabel').style.color = bp<0 ? '#157a5e' : bp>0 ? '#b3402a' : '#57524a';
-  const MAX = 3.2; // % 满量程
-  function setBar(idBar, idVal, D){
-    const pct = -D * bp / 100;
-    const w = Math.min(Math.abs(pct)/MAX*50, 50);
-    const bar = document.getElementById(idBar);
-    bar.style.width = w + '%';
-    bar.style.background = pct >= 0 ? '#157a5e' : '#b3402a';
-    if(pct >= 0){ bar.style.left = '50%'; } else { bar.style.left = (50 - w) + '%'; }
-    document.getElementById(idVal).textContent = (pct>0?'+':'') + pct.toFixed(2) + '%';
-    document.getElementById(idVal).style.color = pct >= 0 ? '#157a5e' : '#b3402a';
+let pages = [];
+const listEl = document.getElementById('list');
+const countEl = document.getElementById('count');
+const qEl = document.getElementById('q');
+
+fetch('manifest.json')
+  .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { pages = d.pages || []; render(); })
+  .catch(() => { listEl.innerHTML = '<div class="empty">manifest.json 加载失败，请稍后刷新</div>'; });
+
+// 模糊匹配：查询按字符顺序出现在目标里即命中；连续命中加分
+function fuzzyScore(query, text){
+  query = query.toLowerCase(); text = text.toLowerCase();
+  let ti = 0, score = 0, prev = -2;
+  for (const ch of query){
+    const idx = text.indexOf(ch, ti);
+    if (idx === -1) return -1;
+    score += (idx === prev + 1) ? 2 : 1;
+    prev = idx; ti = idx + 1;
   }
-  setBar('bar19','val19', 2.4);
-  setBar('bar61','val61', 10.6);
+  return score;
 }
-calc();
-// ---- E 行情回放 ----
-function showEp(n){
-  const cards = document.querySelectorAll('.epcard');
-  if(n === 0){
-    const anyHidden = [...cards].some(c => !c.classList.contains('active'));
-    cards.forEach(c => c.classList.toggle('active', anyHidden));
+
+function render(){
+  const q = qEl.value.trim();
+  let rows = pages.map(p => {
+    const hay = p.name + ' ' + (p.desc || '') + ' ' + p.file;
+    return {...p, score: q ? fuzzyScore(q.replace(/\s+/g,''), hay) : 0};
+  }).filter(p => p.score >= 0);
+  rows.sort((a,b) => b.score - a.score || (b.date||'').localeCompare(a.date||''));
+  countEl.textContent = rows.length + ' 篇';
+  if(!rows.length){
+    listEl.innerHTML = '<div class="empty">没有匹配 <b>「' + q.replace(/</g,'&lt;') + '」</b> 的页面</div>';
     return;
   }
-  const target = document.getElementById('epc'+n);
-  const wasActive = target.classList.contains('active');
-  cards.forEach(c => c.classList.remove('active'));
-  if(!wasActive){
-    target.classList.add('active');
-    target.scrollIntoView({behavior:'smooth', block:'nearest'});
-  }
+  listEl.innerHTML = rows.map(p =>
+    '<a class="item" href="' + p.file + '">' +
+      '<div class="row"><span class="name">' + p.name + '</span><span class="date">' + p.date + '</span></div>' +
+      (p.desc ? '<div class="desc">' + p.desc + '</div>' : '') +
+    '</a>'
+  ).join('');
 }
+
+let timer;
+qEl.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 120); });
 </script>
 </body>
 </html>
